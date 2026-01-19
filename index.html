@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的个人名片</title>
+    <style>
+        /* 全局样式重置+基础配置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+        /* 页面背景极简，让卡片更突出 */
+        body {
+            width: 100vw;
+            height: 100vh;
+            background-color: #f5f7fa;
+            /* 核心：让卡片容器水平+垂直居中 */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        /* 名片卡片核心样式 */
+        .card {
+            width: 90%;
+            max-width: 420px;
+            background-color: #ffffff;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        /* 卡片轻微悬浮效果 */
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+        /* 头像样式：圆形裁剪、居中、固定尺寸 */
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #f0f4f8;
+            margin-bottom: 25px;
+        }
+        /* H1姓名样式 */
+        h1 {
+            font-size: 26px;
+            color: #2d3748;
+            margin-bottom: 18px;
+            font-weight: 600;
+        }
+        /* 自我介绍文本样式 */
+        .intro {
+            font-size: 15px;
+            color: #718096;
+            line-height: 1.7;
+            margin-bottom: 30px;
+            padding: 0 10px;
+        }
+        /* 联系我按钮样式 */
+        .contact-btn {
+            padding: 12px 32px;
+            background-color: #3182ce;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        /* 按钮悬停变色效果 */
+        .contact-btn:hover {
+            background-color: #2b6cb0;
+        }
+    </style>
+</head>
+<body>
+    <!-- 个人名片核心容器 -->
+    <div class="card">
+        <!-- 头像图片 -->
+        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="个人头像" class="avatar">
+        <!-- H1姓名 -->
+        <h1>冯先生</h1>
+        <!-- 自我介绍文字 -->
+        <p class="intro">
+            我是冯先生，正在学习 AI .....
+        </p>
+        <!-- 联系我按钮 -->
+        <button class="contact-btn">联系我</button>
+    </div>
+ <script>
+        // 1. 获取按钮元素和body元素
+        const contactBtn = document.querySelector('.contact-btn');
+        const body = document.body;
+        // 定义两个背景色：浅色(初始)、深色
+        const lightBg = '#f5f7fa';
+        const darkBg = '#2d3748';
+
+        // 2. 给按钮添加点击事件
+        contactBtn.addEventListener('click', function() {
+            // 3. 获取body当前的背景色（判断核心）
+            const currentBg = getComputedStyle(body).backgroundColor;
+            
+            // 4. 判断并切换背景色：深色→白色，白色→深色
+            if (currentBg === rgb(245, 247, 250)) {
+                body.style.backgroundColor = darkBg;
+            } else {
+                body.style.backgroundColor = lightBg;
+            }
+        });
+
+        // 辅助方法：解决JS获取背景色是rgb值、和十六进制比对不上的问题
+        function rgb(r, g, b) {
+            return `rgb(${r}, ${g}, ${b})`;
+        }
+    </script>
+</body>
+</html>
